@@ -1,65 +1,120 @@
-import Image from "next/image";
+import {Experience, Profile} from '@/components/utils/data/profile';
+import NavBar from "@/components/layout/Navbar";
+import Hero from "@/components/layout/hero/Hero";
+import Background from "@/components/layout/Background";
+import ExperienceSection from "@/components/layout/experience/ ExperienceSection";
+import {getHeroProps} from "@/components/utils/data/HeroData";
+import SkillsLayout from "@/components/layout/skills/SkillsLayout";
 
-export default function Home() {
-  return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
-  );
+export default async function Home() {
+    try {
+        const response = await fetch('http://localhost:3002/api/profile');
+        const data: Profile = await response.json();
+        let fullName = data.name.split(' ');
+        const name = fullName.slice(0,2).join().replace(","," ");
+        const heroProps = getHeroProps(data,name);
+        return (
+            <main className="min-h-screen bg-background">
+                <Background />
+                {/* Floating Nav */}
+                <div className="fixed top-4 left-0 right-0 z-50">
+                    <div className="mx-auto max-w-5xl">
+                        <header className="rounded-2xl bg-white/72 border border-white/60 shadow-[0_8px_30px_rgba(24,20,37,0.08)] backdrop-blur-md">
+                            <NavBar name={name} />
+                        </header>
+                    </div>
+                </div>
+
+                {/* Page Content */}
+                <div className="mx-auto max-w-5xl px-1 pt-32">
+                    <Hero {...heroProps} />
+                </div>
+                {/* Experience Section */}
+                <div className="mx-auto max-w-5xl pt-2">
+                    <section className="grid grid-cols-1 gap-8 lg:grid-cols-8">
+                        <div className="lg:col-span-5">
+                            <div className="pt-10 pb-5 flex gap-2 font-jetbrains-mono text-gray-500 font-medium text-sm items-center">
+                                EXPERIENCE
+                                <div className="text-[#6D5BD0] w-6 h-5 bg-[#D3CDFA] font-bold rounded-full flex justify-center">
+                                    {data.experience.length}
+                                </div>
+                            </div>
+                            <ExperienceSection experience={data.experience} />
+                        </div>
+                        <div className="lg:col-span-3">
+                            <SkillsLayout skills={data.skills}></SkillsLayout>
+                        </div>
+                    </section>
+                </div>
+
+            </main>
+        );
+        {/*<header>
+                    {data.experience.map((expData) =>(
+                        <div key={expData.company}>
+                            <p>{expData.company}</p>
+                            <p>{expData.role}</p>
+                            <p>{expData.location}</p>
+                            <p>{expData.from}</p>
+                            <p>{expData.to}</p>
+                            {expData.bullets.map((experienceData) =>
+                                <div key={experienceData}>
+                                    <p>{experienceData}</p>
+                                </div>
+                            )}
+                            {expData.tech.map((techData) =>
+                                <div key={techData}>
+                                    <p>{techData}</p>
+                                </div>
+                            )}
+                        </div>
+                    ))}
+                    {data.education.map((eduData) => (
+                        <div key={eduData.degree}>
+                            <p>{eduData.university}</p>
+                            <p>{eduData.degree}</p>
+                            <p>{eduData.to}</p>
+                        </div>
+                    ))}
+                    {data.projects.map((projectsData) => (
+                        <div key={projectsData.title}>
+                            <p>{projectsData.title}</p>
+                            {projectsData.description.map((descriptionData) =>
+                                <div key={descriptionData}>
+                                    <p>{descriptionData}</p>
+                                </div>
+                            )}
+                            <p>{projectsData.github}</p>
+                            {projectsData.tech.map((techData) =>
+                                <div key={techData}>
+                                    <p>{techData}</p>
+                                </div>
+                            )}
+                            <p>{projectsData.from}</p>
+                            <p>{projectsData.to}</p>
+                        </div>
+                    ))}
+                    {data.skills.map((skillData) => (
+                        <div key={skillData.category}>
+                            <p>{skillData.category}</p>
+                            {skillData.items.map((skillLists) =>
+                                <div key={skillLists}>
+                                    <p>{skillLists}</p>
+                                </div>
+                            )}
+                        </div>
+                    ))}
+                    {data.certification.map((certificationData) => (
+                        <div key={certificationData.name}>
+                            <p>{certificationData.name}</p>
+                            <p>{certificationData.issuer}</p>
+                            <p>{certificationData.expiry}</p>
+                            <p>{certificationData.certificateId}</p>
+                        </div>
+                    ))}
+                </header>*/}
+    } catch (error) {
+        console.error('Fetch error:', error);
+        return <div>Error fetching data</div>;
+    }
 }

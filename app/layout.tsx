@@ -1,6 +1,25 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Space_Grotesk, JetBrains_Mono, Inter,Geist, Geist_Mono } from 'next/font/google'
+
 import "./globals.css";
+
+const spaceGrotesk = Space_Grotesk({
+    variable: "--font-spaceGrotesk",
+    subsets: ['latin'],
+    weight: ['500','600','700']
+})
+
+const jetbrainsMono = JetBrains_Mono({
+    variable: "--font-jetbrainsMono",
+    subsets: ['latin'],
+    weight: ['400','500']
+})
+
+const inter = Inter({
+    variable: "--font-inter",
+    subsets: ['latin'],
+    weight: ['400','500','600']
+})
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -11,6 +30,7 @@ const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
 });
+
 
 export const metadata: Metadata = {
   title: "Create Next App",
@@ -25,9 +45,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} ${inter.variable}  h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+    {/*
+    <body className="min-h-full flex flex-col font-sans bg-[#F7F5F0] [background-image:radial-gradient(ellipse_700px_500px_at_8%_0%,rgba(109,91,208,0.10),transparent_60%),radial-gradient(ellipse_600px_500px_at_100%_20%,rgba(45,156,219,0.09),transparent_60%)] text-foreground">{children}</body>
+    */}
+    <body>{children}</body>
     </html>
   );
 }

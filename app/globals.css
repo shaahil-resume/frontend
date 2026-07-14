@@ -1,15 +1,99 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+
+}
+
+@theme {
+    --animate-slow-ping: slow-ping 4s ease-out infinite;
+    --color-soft-periwinkle-50: #ece7fd;
+    --color-soft-periwinkle-100: #d9d0fb;
+    --color-soft-periwinkle-200: #b3a1f7;
+    --color-soft-periwinkle-300: #8e71f4;
+    --color-soft-periwinkle-400: #6842f0;
+    --color-soft-periwinkle-500: #4213ec;
+    --color-soft-periwinkle-600: #350fbd;
+    --color-soft-periwinkle-700: #280b8e;
+    --color-soft-periwinkle-800: #1a085e;
+    --color-soft-periwinkle-900: #0d042f;
+    --color-soft-periwinkle-950: #090321;
+
+
+    --color-wisteria-blue-50: #e8eefd;
+    --color-wisteria-blue-100: #d0ddfb;
+    --color-wisteria-blue-200: #a1bbf7;
+    --color-wisteria-blue-300: #7299f3;
+    --color-wisteria-blue-400: #4377ef;
+    --color-wisteria-blue-500: #1455eb;
+    --color-wisteria-blue-600: #1044bc;
+    --color-wisteria-blue-700: #0c338d;
+    --color-wisteria-blue-800: #08225e;
+    --color-wisteria-blue-900: #04112f;
+    --color-wisteria-blue-950: #030c21;
+
+    --color-cool-sky-50: #e7f2fd;
+    --color-cool-sky-100: #d0e5fb;
+    --color-cool-sky-200: #a0ccf8;
+    --color-cool-sky-300: #71b2f4;
+    --color-cool-sky-400: #4199f1;
+    --color-cool-sky-500: #127fed;
+    --color-cool-sky-600: #0e66be;
+    --color-cool-sky-700: #0b4c8e;
+    --color-cool-sky-800: #07335f;
+    --color-cool-sky-900: #04192f;
+    --color-cool-sky-950: #021221;
+
+    --color-maya-blue-50: #e7f6fd;
+    --color-maya-blue-100: #d0edfb;
+    --color-maya-blue-200: #a0dbf8;
+    --color-maya-blue-300: #71c8f4;
+    --color-maya-blue-400: #41b6f1;
+    --color-maya-blue-500: #12a4ed;
+    --color-maya-blue-600: #0e83be;
+    --color-maya-blue-700: #0b628e;
+    --color-maya-blue-800: #07425f;
+    --color-maya-blue-900: #04212f;
+    --color-maya-blue-950: #021721;
+
+    --color-sky-aqua-50: #e7f9fd;
+    --color-sky-aqua-100: #cff3fc;
+    --color-sky-aqua-200: #a0e7f8;
+    --color-sky-aqua-300: #70daf5;
+    --color-sky-aqua-400: #40cef2;
+    --color-sky-aqua-500: #11c2ee;
+    --color-sky-aqua-600: #0d9bbf;
+    --color-sky-aqua-700: #0a748f;
+    --color-sky-aqua-800: #074e5f;
+    --color-sky-aqua-900: #032730;
+    --color-sky-aqua-950: #021b21;
+
+    --color-electric-aqua-50: #e7fbfd;
+    --color-electric-aqua-100: #cff7fc;
+    --color-electric-aqua-200: #a0eff8;
+    --color-electric-aqua-300: #70e8f5;
+    --color-electric-aqua-400: #40e0f2;
+    --color-electric-aqua-500: #11d8ee;
+    --color-electric-aqua-600: #0dadbf;
+    --color-electric-aqua-700: #0a828f;
+    --color-electric-aqua-800: #07565f;
+    --color-electric-aqua-900: #032b30;
+    --color-electric-aqua-950: #021e21;
+
+
 }
 
 @theme inline {
-  --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-jetbrains-mono : var(--font-jetbrainsMono);
+  --font-spaceGro-tesk: var(--font-spaceGrotesk);
+  --animation-duration: var(--animate-duration);
+}
+
+@keyframes slow-ping {
+    0% { transform: scale(0.6); opacity: 0.6; }
+    100% { transform: scale(3); opacity: 0; }
 }
 
 @media (prefers-color-scheme: dark) {
@@ -19,8 +103,3 @@
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
