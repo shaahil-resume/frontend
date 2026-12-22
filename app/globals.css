@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+@theme {
+  --color-page: #1a1814;
+  --color-txt: #ffffff;
+  --color-txt2: rgba(255, 255, 255, 0.6);
+  --color-txt3: rgba(255, 255, 255, 0.34);
+  --color-card: rgba(255, 255, 255, 0.045);
+  --color-cardbdr: rgba(255, 255, 255, 0.1);
+  --color-border: rgba(255, 255, 255, 0.08);
+
+  --color-purple: #a78bfa;
+  --color-blue: #60a5fa;
+  --color-coral: #e8917a;
+  --color-green: #4ade80;
+  --color-gold: #fbbf24;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--color-page);
+  color: var(--color-txt);
+}
