@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Saved copy of the old design, kept only as reference.
+    "VERSIONS/**",
   ]),
 ]);
 
