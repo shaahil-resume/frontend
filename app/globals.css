@@ -1,5 +1,11 @@
 @import "tailwindcss";
 
+@theme inline {
+  --font-display: var(--font-space);
+  --font-mono: var(--font-jetbrains);
+  --font-body: var(--font-inter);
+}
+
 @theme {
   --color-page: #1a1814;
   --color-txt: #ffffff;
@@ -23,4 +29,5 @@ html {
 body {
   background-color: var(--color-page);
   color: var(--color-txt);
+  font-family: var(--font-inter), sans-serif;
 }
