@@ -20,6 +20,19 @@
   --color-coral: #e8917a;
   --color-green: #4ade80;
   --color-gold: #fbbf24;
+
+  --animate-pulse-ring: pulse-ring 2s ease-out infinite;
+
+  @keyframes pulse-ring {
+    0% {
+      transform: scale(0.6);
+      opacity: 0.6;
+    }
+    100% {
+      transform: scale(2.2);
+      opacity: 0;
+    }
+  }
 }
 
 html {
